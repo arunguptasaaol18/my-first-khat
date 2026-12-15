@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My First Khat ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #16060e;
+  color: #fff0f3;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background:
+    radial-gradient(ellipse at center, #55182d, #260b18 55%, #10050c);
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page-label {
+  display: inline-block;
+  background: #75233f;
+  padding: 10px 28px;
+  border-radius: 30px;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 38px;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 230px;
+  height: 150px;
+  margin: 0 auto 38px;
+  background: #f5b5c0;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 10px 40px #ff5e8a55;
+  animation: floatEnvelope 2s ease-in-out infinite;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e995a8;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 2;
+}
+
+.envelope::after {
+  content: "❤️";
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  z-index: 3;
+}
+
+@keyframes floatEnvelope {
+  50% { transform: translateY(-9px); }
+}
+
+/* FIRST PAGE */
+
+.main-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(48px, 9vw, 76px);
+  color: #ffc0d0;
+  margin-bottom: 20px;
+  text-shadow: 0 0 25px #ff5c91;
+}
+
+.intro {
+  color: #f5c5d2;
+  line-height: 2;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.open-btn {
+  padding: 16px 38px;
+  background: linear-gradient(135deg, #ff8aab, #c51f52);
+  color: #290914;
+  border: 2px solid #ffcada;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 30px #ff648d66;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 45px #ff648d;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #ffb5c9;
+  font-family: 'Dancing Script', cursive;
+  font-size: 25px;
+}
+
+/* SECOND PAGE */
+
+.letter-container {
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+}
+
+.letter {
+  background: linear-gradient(145deg, #ffe1df, #f7c5c3);
+  color: #451524;
+  padding: 45px 35px;
+  border-radius: 5px;
+  box-shadow: 0 15px 60px #0008;
+  animation: reveal 1s ease forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(40px, 8vw, 58px);
+  margin-bottom: 30px;
+  color: #781b37;
+}
+
+.letter p {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 32px;
+  color: #9c2447;
+  margin-top: 30px;
+}
+
+/* MUSIC PLAYER */
+
+.music-box {
+  margin: 25px auto 0;
+  padding: 20px;
+  background: #401426;
+  border-radius: 20px;
+  max-width: 500px;
+  box-shadow: 0 10px 35px #0006;
+}
+
+.music-box h3 {
+  color: #ffa8c2;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.music-box iframe {
+  width: 100%;
+  height: 80px;
+  border: none;
+  border-radius: 10px;
+}
+
+.back-btn {
+  margin-top: 22px;
+  background: transparent;
+  color: #ffb4c9;
+  border: 1px solid #ffb4c9;
+  border-radius: 30px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff8eae;
+  opacity: 0;
+  animation: floatHeart 8s linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  20% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 500px) {
+  .letter {
+    padding: 35px 20px;
+  }
+
+  .letter p {
+    font-size: 15px;
+  }
+
+  .envelope {
+    width: 190px;
+    height: 125px;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: MY FIRST KHAT -->
+
+<section class="page" id="firstPage">
+
+  <div class="container">
+
+    <div class="page-label">
+      PAGE 01 · MY FIRST LETTER
+    </div>
+
+    <div class="envelope"></div>
+
+    <h1 class="main-title">
+      My First Khat 💌
+    </h1>
+
+    <div class="intro">
+
+      Kuch ehsaas lafzon mein bayaan nahi hote,<br>
+      Kuch log bina kahe hi dil ke kareeb ho jaate hain...<br><br>
+
+      Tumse milna shayad ek ittefaq tha,<br>
+      Par tumhe pasand karna ek khoobsurat ehsaas hai. ❤️<br><br>
+
+      Aaj apne dil ki kuch baatein,<br>
+      Ek chhote se khat mein likh raha hoon...<br><br>
+
+      Ye meri taraf se tumhare liye,<br>
+      Mera pehla khat hai. 💌
+
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">
+      Open My Khat ❤️
+    </button>
+
+    <div class="footer">
+      A New Beginning ♥
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 2: LOVE LETTER -->
+
+<section class="page hidden" id="secondPage">
+
+  <div class="letter-container">
+
+    <div class="page-label">
+      PAGE 02 · A NEW BEGINNING
+    </div>
+
+    <div class="letter">
+
+      <h1>Dear My Love... ♡</h1>
+
+      <p>
+        Pata nahi ye khat padhte waqt tumhare
+        chehre par smile hogi ya nahi,
+        lekin ise likhte waqt mere chehre par zaroor hai. ❤️
+      </p>
+
+      <p>
+        Tum meri zindagi mein ek aise khoobsurat
+        ehsaas ki tarah aayi ho, jise main lafzon
+        mein poori tarah bayaan nahi kar sakta.
+      </p>
+
+      <p>
+        Tumhari chhoti-chhoti baatein,
+        tumhari smile aur tumhara saath
+        mere liye bahut special hai.
+      </p>
+
+      <p>
+        Main nahi jaanta hamari kahani kitni
+        khoobsurat hogi, lekin main chahta hoon
+        ki iska har ek panna pyaar, trust,
+        happiness aur beautiful memories se bhara ho.
+      </p>
+
+      <p>
+        Bas ek baat kehni hai...
+        <br><br>
+        Tum meri kahani ka koi aakhri panna nahi,
+        balki ek khoobsurat shuruaat ho. ❤️
+      </p>
+
+      <div class="signature">
+        With all my love,<br>
+        Yours Forever ❤️
+      </div>
+
+    </div>
+
+
+    <!-- YOUTUBE SONG -->
+
+    <div class="music-box">
+
+      <h3>🎵 Now Playing · Our Special Song</h3>
+
+      <iframe
+        id="song"
+        src=""
+        title="Our Special Song"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <button class="back-btn" onclick="goBack()">
+      ← Back to First Page
+    </button>
+
+  </div>
+
+</section>
+
+
+<script>
+
+// OPEN LOVE LETTER
+
+function openLetter() {
+
+  document.getElementById("firstPage")
+    .classList.add("hidden");
+
+  document.getElementById("secondPage")
+    .classList.remove("hidden");
+
+  document.getElementById("song").src =
+    "https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=1&loop=1&playlist=LUgpPmj6nR8";
+
+  window.scrollTo(0, 0);
+
+}
+
+
+// BACK TO FIRST PAGE
+
+function goBack() {
+
+  document.getElementById("secondPage")
+    .classList.add("hidden");
+
+  document.getElementById("firstPage")
+    .classList.remove("hidden");
+
+  document.getElementById("song").src = "";
+
+  window.scrollTo(0, 0);
+
+}
+
+
+// FLOATING HEART ANIMATION
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = ["♥", "♡", "💕", "💗"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
